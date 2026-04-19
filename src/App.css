@@ -1,0 +1,196 @@
+/* Корневой элемент */
+#root {
+  text-align: center;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+/* Основной контейнер приложения */
+.App {
+  min-height: 100vh;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* Стили блока info */
+.info {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  height: 100px;
+  align-self: center;
+  margin-bottom: 30px;
+}
+
+/* Блок money */
+.money {
+  color: #fff;
+  border: solid 2px rgba(255, 255, 255, 0.5);
+  border-radius: 10px;
+  height: 80%;
+  padding: 15px 20px;
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(5px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+#USD, #EUR {
+  font-size: 18px;
+  font-weight: bold;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* Информация о погоде */
+.weather-info {
+  color: #fff;
+  border: solid 2px rgba(255, 255, 255, 0.5);
+  border-radius: 10px;
+  height: 80%;
+  padding: 15px 20px;
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.weather-info .weather-icon {
+  display: inline-block;
+  cursor: pointer;
+  font-size: 22px;
+  width: 50px;
+  height: 50px;
+  filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.5));
+}
+
+/* Заголовок списка */
+.list-header {
+  color: aliceblue;
+  font-size: 28px;
+  padding-top: 1%;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  margin-bottom: 20px;
+}
+
+/* Форма добавления задачи */
+.add-task-form {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+/* Поле ввода */
+.add-task-form input {
+  padding: 14px 32px 14px 16px;
+  border-radius: 4px 0 0 4px;
+  border: 3px solid #5d0cff;
+  outline: none;
+  background: white;
+  font-size: 16px;
+  min-width: 300px;
+}
+
+/* Кнопка */
+.add-task-form button {
+  padding: 16px 24px;
+  border: none;
+  border-radius: 0 4px 4px 0;
+  cursor: pointer;
+  outline: none;
+  background: linear-gradient(90deg, rgba(93, 12, 255, 1) 0%, #2ea4db 100%);
+  color: #fff;
+  text-transform: capitalize;
+  font-size: 16px;
+  font-weight: bold;
+  transition: transform 0.2s;
+}
+
+.add-task-form button:hover {
+  transform: scale(1.05);
+}
+
+/* Контейнер списка задач */
+.todos-list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Оформление элемента todo */
+.item-todo {
+  padding: 14px 20px;
+  margin: 0 auto;
+  text-align: left;
+  margin-top: 10px;
+  background: linear-gradient(90deg, rgba(93, 12, 255, 1) 0%, #2ea4db 100%);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  max-width: 60%;
+  width: 100%;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.item-todo:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Стиль текста в блоке item-todo */
+.item-todo .item-text {
+  cursor: pointer;
+  font-size: 18px;
+}
+
+/* Иконка удаления */
+.item-todo .item-delete {
+  cursor: pointer;
+  float: right;
+  font-size: 22px;
+  padding: 0 10px;
+  transition: transform 0.2s;
+}
+
+.item-todo .item-delete:hover {
+  transform: scale(1.2);
+}
+
+/* Класс strike применяется к зачёркнутому тексту */
+.strike {
+  text-decoration: line-through;
+  opacity: 0.7;
+}
+
+/* Чекбокс для задач */
+.item-todo input[type="checkbox"] {
+  margin-right: 15px;
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  accent-color: #5d0cff;
+}
+
+/* Адаптивность для мобильных устройств */
+@media (max-width: 768px) {
+  .info {
+    flex-direction: column;
+    height: auto;
+  }
+  
+  .item-todo {
+    max-width: 90%;
+  }
+  
+  .add-task-form input {
+    min-width: 200px;
+  }
+}
