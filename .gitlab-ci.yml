@@ -1,4 +1,4 @@
-﻿pages:
+pages:
   image: node:22-alpine
   script:
     - npm ci --legacy-peer-deps
