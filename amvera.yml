@@ -1,0 +1,8 @@
+# Говорим Amvera пропустить шаг сборки, так как образ уже готов
+build:
+  skip: yes
+
+# Настройки для запуска
+run:
+  # Указываем путь к твоему образу на Docker Hub
+  image: pinkgoat/to-do-list-web:latest
