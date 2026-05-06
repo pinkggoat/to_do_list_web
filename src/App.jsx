@@ -3,7 +3,6 @@ import './App.css';
 import axios from 'axios';
 
 const TASKS_STORAGE_KEY = 'tasks-list-project-web';
-const weatherApiKey = 'c7616da4b68205c2f3ae73df2c31d177';
 
 function App() {
   // Состояния для API
@@ -12,7 +11,7 @@ function App() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   
-  // Загрузка задач из localStorage при инициализации (исправлено для ESLint)
+  // Загрузка задач из localStorage при инициализации
   const [todos, setTodos] = useState(() => {
     const storedTasks = localStorage.getItem(TASKS_STORAGE_KEY);
     if (storedTasks) {
@@ -52,27 +51,33 @@ function App() {
 
         setRates({ USDrate, EURrate });
 
-        // Получаем геолокацию и погоду
-        navigator.geolocation.getCurrentPosition(
-          async (position) => {
-            const lat = position.coords.latitude;
-            const lon = position.coords.longitude;
-            
-            const weatherResponse = await axios.get(
-              `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${weatherApiKey}&lang=ru`
-            );
-
-            if (!weatherResponse.data.main) {
-              throw new Error('Нет данных о погоде.');
-            }
-
-            setWeatherData(weatherResponse.data);
-          },
-          (err) => {
-            console.error('Ошибка геолокации:', err);
-            setError('Не удалось определить местоположение');
+        // Функция для получения погоды через Open-Meteo (работает в РФ, без ключа)
+        const getWeather = async (lat, lon) => {
+          const weatherResponse = await axios.get(
+            `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true`
+          );
+          if (!weatherResponse.data || !weatherResponse.data.current_weather) {
+            throw new Error('Нет данных о погоде.');
           }
-        );
+          setWeatherData(weatherResponse.data.current_weather);
+        };
+
+        // Пробуем получить геолокацию, если не получается — Москва
+        if (navigator.geolocation) {
+          navigator.geolocation.getCurrentPosition(
+            (position) => {
+              getWeather(position.coords.latitude, position.coords.longitude);
+            },
+            () => {
+              // Отказ в геолокации — показываем Москву
+              getWeather(55.7558, 37.6173);
+            }
+          );
+        } else {
+          // Браузер не поддерживает геолокацию — Москва
+          getWeather(55.7558, 37.6173);
+        }
+
       } catch (err) {
         console.error(err);
         setError('Ошибка загрузки данных.');
@@ -130,15 +135,9 @@ function App() {
             <div className="weather-info">
               <div>
                 Погода сегодня: <br />
-                🌡️ {(weatherData.main.temp - 273.15).toFixed(1)}°C {' '}
-                ༄.° {weatherData.wind.speed} м/с {' '}
-                ☁️ {weatherData.clouds.all}%
+                🌡️ {weatherData.temperature}°C {' '}
+                ༄.° {weatherData.windspeed} км/ч
               </div>
-              <img 
-                className='weather-icon' 
-                src={`http://openweathermap.org/img/w/${weatherData.weather[0].icon}.png`} 
-                alt="Иконка погоды"
-              />
             </div>
           )}
         </div>
