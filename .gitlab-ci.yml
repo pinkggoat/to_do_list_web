@@ -1,25 +1,19 @@
-# Образ, в котором будет собираться проект
 image: node:22-alpine
 
-# Папки, которые нужно сохранить между сборками, чтобы ускорить процесс
 cache:
   paths:
     - node_modules/
 
-# Этапы сборки
 stages:
   - deploy
 
-# Инструкция по сборке и публикации сайта
 pages:
   stage: deploy
   script:
-    # Устанавливаем зависимости
     - npm ci --legacy-peer-deps
-    # Запускаем сборку проекта в папку public
     - npm run build
-    # Копируем собранные файлы из dist в папку, которую GitLab Pages ожидает увидеть
-    - cp -r dist/* public/
+    - rm -rf public
+    - cp -r dist public
   artifacts:
     paths:
       - public
