@@ -1,0 +1,12 @@
+pages:
+  image: node:22-alpine
+  script:
+    - npm ci --legacy-peer-deps
+    - npm run build
+    - rm -rf public
+    - cp -r dist public
+  artifacts:
+    paths:
+      - public
+  only:
+    - main
